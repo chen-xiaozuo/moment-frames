@@ -31,6 +31,10 @@ Any static file server works (nginx, `npx serve`, Netlify/Vercel/GitHub Pages). 
 - **Checkout** is a client-side demo. It validates required fields, email format, card length/Luhn, expiry, and CVC, then shows a confirmation and clears the cart. No network requests are made and no payment is processed.
 - **Custom photos** never leave the browser in this demo (they are read as data URLs and optionally stored in the cart). A live store would upload to a secure backend and store the asset.
 
+## Catalogue
+
+The 28 products come from `印象画框图册.pdf` (56 pages). Each product keeps its catalogue model, uses a photo extracted from the catalogue, and is listed with its frame-book size converted from centimetres to inches to one decimal. `data.js` defines 26 sizes — 5 standard plus 21 catalogue sizes — and the configurator’s size dropdown lists all of them, preselecting the size for each product.
+
 ## Customize
 
 - Brand and palette: `assets/css/styles.css` (`:root` variables — `--ink`, `--paper`, `--accent`, fonts).
@@ -42,7 +46,7 @@ Any static file server works (nginx, `npx serve`, Netlify/Vercel/GitHub Pages). 
 
 1. **Payments:** connect a real provider (Stripe Checkout / Shopify Payments) and move the form to a hosted or server-side checkout. Never handle card data yourself.
 2. **Fulfillment:** connect the order to production/printing and a shipping carrier; add tax, duties, and real shipping rates.
-3. **Images:** replace the stock photography with your own frame/product shots and contracted customer photos. Current images are placeholders.
+3. **Images:** the current catalogue photos were extracted from the supplied PDF; replace them with final product photography and contracted customer shots before launch.
 4. **Legal:** add real terms, privacy, shipping, and refund policies for your jurisdiction; the current text is generic sample copy.
 5. **Discovery:** add a domain/HTTPS, Open Graph images, structured data (Product/Organization), analytics, and accessibility/performance passes.
 6. **Storage:** for real orders, store customer images in object storage with access controls, and set retention/deletion rules.

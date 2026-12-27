@@ -40,6 +40,7 @@
     priceTotal: $("#priceTotal"),
     priceBig: $("#priceBig"),
     breakdown: $("#priceBreakdown"),
+    sizeSelect: $("#sizeSelect"),
     addBtn: $("#addBtn"),
     form: $("#configForm")
   };
@@ -64,6 +65,7 @@
     $$("input[name='size']").forEach(function (input) {
       input.checked = input.value === state.size;
     });
+    if (els.sizeSelect) els.sizeSelect.value = state.size;
     $$("input[name='mat']").forEach(function (input) {
       input.checked = input.value === (state.style === "float" ? "none" : state.mat);
     });
@@ -95,6 +97,18 @@
     els.mat.setAttribute("data-mat", mat);
     els.img.src = state.image;
     els.img.alt = "Preview of your photo in the frame";
+
+    const size = M.SIZES[state.size];
+    if (size && els.img) els.img.style.aspectRatio = size.w + " / " + size.h;
+    if (size && els.frame) {
+      const ratio = size.w / size.h;
+      const maxW = 340;
+      const maxH = 520;
+      let width = maxW;
+      if (width / ratio > maxH) width = maxH * ratio;
+      els.frame.style.width = Math.round(width) + "px";
+      els.frame.style.maxWidth = "100%";
+    }
   }
 
   function renderBreakdown() {
@@ -134,6 +148,22 @@
     syncRadios();
     renderPreview();
     renderBreakdown();
+  }
+
+  function initSizeSelect() {
+    if (!els.sizeSelect) return;
+    const sizes = Object.keys(M.SIZES).map(function (key) {
+      return { key: key, label: M.SIZES[key].label, w: M.SIZES[key].w, h: M.SIZES[key].h };
+    });
+    sizes.sort(function (a, b) {
+      const am = Math.max(a.w, a.h);
+      const bm = Math.max(b.w, b.h);
+      return am - bm || a.w - b.w;
+    });
+    els.sizeSelect.innerHTML = sizes.map(function (s) {
+      return '<option value="' + s.key + '">' + s.label + "</option>";
+    }).join("");
+    if (M.SIZES[state.size]) els.sizeSelect.value = state.size;
   }
 
   function setImage(dataUrl, name) {
@@ -243,6 +273,13 @@
       });
     });
 
+    if (els.sizeSelect) {
+      els.sizeSelect.addEventListener("change", function () {
+        state.size = els.sizeSelect.value;
+        update();
+      });
+    }
+
     $$("input[name='mat']").forEach(function (input) {
       input.addEventListener("change", function () {
         if (input.checked) {
@@ -320,7 +357,8 @@
         meta += " · " + size.label;
         meta += " · " + glass.label;
 
-        const unchanged = preset && JSON.stringify(preset.config) === JSON.stringify(cfg);
+        const presetConfig = preset ? Object.assign({}, preset.config, { mat: preset.config.style === "float" ? "none" : preset.config.mat }) : null;
+        const unchanged = preset && JSON.stringify(presetConfig) === JSON.stringify(cfg);
         const baseName = unchanged ? preset.name : "Custom frame";
         const item = C.addItem({
           uid: "custom|" + JSON.stringify(cfg) + "|" + (state.image ? "photo" : ""),
@@ -338,6 +376,7 @@
   }
 
   function boot() {
+    initSizeSelect();
     bind();
 
     // Deep-link from the collection: /customize.html?id=product-id

@@ -188,90 +188,7 @@
           </a>
         </div>
 
-        <div class="product-grid">
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=oak-float-8x10">
-              <img src="assets/img/wood.jpg" alt="Oak float frame showing a landscape photograph">
-              <span class="tag">Best seller</span>
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=oak-float-8x10">Oak Float Frame</a></h3>
-                <p class="meta">Solid oak · Float · 8 × 10 in</p>
-              </div>
-              <span class="price">$87.00</span>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=walnut-gallery-11x14">
-              <img src="assets/img/forest.jpg" alt="Walnut gallery frame showing a forest photograph">
-              <span class="tag">Classic</span>
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=walnut-gallery-11x14">Walnut Gallery Frame</a></h3>
-                <p class="meta">Solid walnut · Classic · 11 × 14 in</p>
-              </div>
-              <span class="price">$142.00</span>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=aluminum-float-16x20">
-              <img src="assets/img/metal.jpg" alt="Brushed aluminum float frame showing a forest photograph">
-              <span class="tag">Modern</span>
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=aluminum-float-16x20">Brushed Aluminum Float</a></h3>
-                <p class="meta">Brushed aluminum · Float · 16 × 20 in</p>
-              </div>
-              <span class="price">$154.00</span>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=black-classic-5x7">
-              <img src="assets/img/acrylic.jpg" alt="Black metal classic frame showing a mountain photograph">
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=black-classic-5x7">Black Metal Classic</a></h3>
-                <p class="meta">Black metal · Classic · 5 × 7 in</p>
-              </div>
-              <span class="price">$76.00</span>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=white-acrylic-8x10">
-              <img src="assets/img/portrait.jpg" alt="Matte white acrylic frame showing a portrait photograph">
-              <span class="tag">Minimal</span>
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=white-acrylic-8x10">Matte White Acrylic</a></h3>
-                <p class="meta">Matte white acrylic · Float · 8 × 10 in</p>
-              </div>
-              <span class="price">$77.00</span>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <a class="product-thumb" href="customize.html?id=oak-wide-16x20">
-              <img src="assets/img/landscape.jpg" alt="Oak wide-mat frame showing a mountain landscape">
-              <span class="tag">Most loved</span>
-            </a>
-            <div class="product-info">
-              <div>
-                <h3><a href="customize.html?id=oak-wide-16x20">Oak Wide Mat</a></h3>
-                <p class="meta">Solid oak · Classic · Wide mat · 16 × 20 in</p>
-              </div>
-              <span class="price">$190.00</span>
-            </div>
-          </article>
-        </div>
+        <div class="product-grid" data-home-grid></div>
       </div>
     </section>
 
@@ -514,8 +431,27 @@
     </div>
   </footer>
 
-  <script src="assets/js/data.js"></script>
+  <script src="assets/js/data.js?v=7"></script>
   <script src="assets/js/cart.js"></script>
   <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const grid = document.querySelector("[data-home-grid]");
+      if (!grid || !window.MOMENT) return;
+      const M = window.MOMENT;
+      const featured = M.products.filter(function (p) { return p.featured; });
+      grid.innerHTML = featured.map(function (p) {
+        const tag = p.tag ? '<span class="tag">' + p.tag + "</span>" : "";
+        return '<article class="product-card">' +
+          '<a class="product-thumb" href="customize.html?id=' + p.id + '" aria-label="Customize the ' + p.name + '">' +
+            '<img src="' + p.img + '" alt="' + p.name + '">' + tag +
+          "</a>" +
+          '<div class="product-info"><div><h3><a href="customize.html?id=' + p.id + '">' + p.name + "</a></h3>" +
+          '<p class="meta">' + M.metaFor(p) + "</p></div>" +
+          '<span class="price">' + M.money(M.productPrice(p)) + "</span></div>" +
+        "</article>";
+      }).join("");
+    })();
+  </script>
 </body>
 </html>
