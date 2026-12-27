@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frames — Moment Custom Photo Frames</title>
+  <meta name="description" content="Browse solid wood, metal, and acrylic photo frames in standard sizes. Every frame can be customized with your own photo, mat, and finish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Moment home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="4" y="6" width="16" height="14" rx="0.5"/>
+          <circle cx="9.5" cy="10.5" r="1.6"/>
+          <path d="M5 18l4.2-4 3.2 3 2.6-2.4 4 3.4"/>
+        </svg>
+        Moment
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="frames.html" aria-current="page">Frames</a>
+        <a href="customize.html">Customize</a>
+        <a href="index.html#process">Our process</a>
+        <a href="policy.html">Help</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 5h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H7"/>
+            <circle cx="10" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-count" data-cart-count aria-label="Cart is empty"></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Frames</span>
+        </nav>
+        <span class="eyebrow">The collection</span>
+        <h1>Frames, made to your spec.</h1>
+        <p class="lead">Nine starting points across wood, metal, and acrylic. Choose one to customize, or start from scratch — every size, mat, and finish is adjustable.</p>
+      </div>
+    </section>
+
+    <div class="container shop-layout">
+      <aside class="shop-aside" aria-label="Filter frames">
+        <h2>Filter</h2>
+
+        <div class="filter-group">
+          <h3>Finish</h3>
+          <label><input type="checkbox" name="filter-category" value="wood" checked> Solid wood</label>
+          <label><input type="checkbox" name="filter-category" value="metal" checked> Metal</label>
+          <label><input type="checkbox" name="filter-category" value="acrylic" checked> Acrylic</label>
+        </div>
+
+        <div class="filter-group">
+          <h3>Style</h3>
+          <label><input type="checkbox" name="filter-style" value="float" checked> Float</label>
+          <label><input type="checkbox" name="filter-style" value="classic" checked> Classic</label>
+          <label><input type="checkbox" name="filter-style" value="deep" checked> Deep set</label>
+        </div>
+
+        <a class="link-arrow" href="frames.html" data-clear-filters>Clear filters</a>
+      </aside>
+
+      <div>
+        <div class="shop-toolbar">
+          <span class="toolbar-result" data-result-count>9 frames</span>
+          <div class="field" style="max-width:240px">
+            <label for="sort">Sort by</label>
+            <select id="sort" data-sort>
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shop-grid">
+          <div class="product-grid" data-product-grid></div>
+
+          <div class="empty-state" data-empty-state hidden>
+            <h3>No frames match those filters.</h3>
+            <p>Try clearing a filter or see the full collection.</p>
+            <a class="btn btn--ghost" href="frames.html">Show all frames</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Moment home">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="14" rx="0.5"/>
+              <circle cx="9.5" cy="10.5" r="1.6"/>
+              <path d="M5 18l4.2-4 3.2 3 2.6-2.4 4 3.4"/>
+            </svg>
+            Moment
+          </a>
+          <p>Custom photo frames, made to order in Portland, Oregon. Designed in small batches and shipped ready to hang.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="frames.html">All frames</a></li>
+            <li><a href="customize.html">Customize a frame</a></li>
+            <li><a href="frames.html?finish=wood">Wood frames</a></li>
+            <li><a href="policy.html#sizes">Size guide</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="policy.html#shipping">Shipping &amp; delivery</a></li>
+            <li><a href="policy.html#returns">Returns &amp; exchanges</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="policy.html#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul>
+            <li>118 NW Alder St<br>Portland, OR 97209</li>
+            <li><a href="mailto:studio@momentframe.co">studio@momentframe.co</a></li>
+            <li><a href="tel:+15035550142">(503) 555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Moment Frames. All rights reserved.</p>
+        <p>Demo storefront — sample products and contact details.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/frames.js?v=4"></script>
+</body>
+</html>
