@@ -1,4 +1,4 @@
-# Moment — Custom Photo Frames (static demo storefront)
+# 印象画框 — Custom Photo Frames (static demo storefront)
 
 A responsive, multi-page storefront for a made-to-order photo frame business. Built as a static site: no build step, no backend, no dependencies to install.
 
@@ -49,6 +49,6 @@ Any static file server works (nginx, `npx serve`, Netlify/Vercel/GitHub Pages). 
 
 ## Notes
 
-- Contact details, address, and reviews are fictional sample content.
+- Reviews are fictional sample content; the checkout is a simulation and takes no payment.
 - The cart is per-browser; there is no account, login, or server-side cart.
 - Some links deep-link to filters (`frames.html?finish=wood`) and product presets (`customize.html?id=...`).
